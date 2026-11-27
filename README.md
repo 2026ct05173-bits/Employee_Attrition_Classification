@@ -2,242 +2,167 @@
 
 ## 1. Project Overview
 
-This project develops and evaluates five machine learning classification
-algorithms to predict employee attrition using employee demographics,
-job-related information, compensation details, and work-related factors.
-
-The target variable is **Attrition**, which indicates whether an
-employee has left the organization (`Yes`) or stayed (`No`).
+This project develops and evaluates machine learning classification models to predict employee attrition using the IBM HR Analytics Employee Attrition dataset. Five classification algorithms are compared using six evaluation metrics.
 
 ## 2. Problem Statement
 
-The objective is to build classification models that can identify
-employees who may leave an organization. The models are evaluated using
-multiple classification metrics so their performance can be compared,
-especially because the target classes are imbalanced.
+Employee attrition can affect organizational productivity, recruitment costs, and workforce planning. The objective is to predict whether an employee is likely to leave the organization based on employee-related information.
+
+**Target variable:** `Attrition`
+- `Yes`: Employee left the organization.
+- `No`: Employee did not leave the organization.
 
 ## 3. Dataset Description
 
--   **Dataset:** IBM HR Analytics Employee Attrition dataset
--   **Source:** [Kaggle -- IBM HR Analytics Employee Attrition
-    Dataset](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset)
--   **Original records:** 1,470
--   **Original columns:** 35
--   **Target column:** `Attrition`
--   **Missing values:** 0
--   **Duplicate records:** 0
--   **Target distribution:**
-    -   `No`: 1,233 (83.88%)
-    -   `Yes`: 237 (16.12%)
+- **Dataset:** IBM HR Analytics Employee Attrition
+- **Source:** [Kaggle – IBM HR Analytics Employee Attrition](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset)
+- **Total records:** 1,470
+- **Original columns:** 35
+- **Missing values:** 0
+- **Duplicate records:** 0
+- **Target column:** `Attrition`
 
-The dataset contains numerical and categorical employee attributes.
+Target distribution:
+- `No`: 1,233 employees (83.88%)
+- `Yes`: 237 employees (16.12%)
 
 ## 4. Data Preprocessing
 
-The following preprocessing steps were performed:
+1. Checked for missing values and duplicate records.
+2. Removed identifier and constant columns: `EmployeeNumber`, `EmployeeCount`, `Over18`, and `StandardHours`.
+3. Separated input features and target variable.
+4. Applied median imputation and standard scaling to numerical features.
+5. Applied most-frequent imputation and one-hot encoding to categorical features.
+6. Split the data into 80% training and 20% testing sets using stratification and `random_state=42`.
+7. Fitted preprocessing steps on training data only to avoid data leakage.
 
-1.  Checked the dataset for missing values and duplicate records.
-2.  Removed `EmployeeNumber` because it is an employee identifier rather
-    than a useful predictive feature.
-3.  Removed `EmployeeCount`, `Over18`, and `StandardHours` because they
-    are constant columns.
-4.  Separated the input features (`X`) from the target (`y`).
-5.  Used numerical and categorical preprocessing pipelines:
-    -   Numerical features: median imputation and standard scaling.
-    -   Categorical features: most-frequent imputation and one-hot
-        encoding.
-6.  Split the data into training and testing sets using an **80:20
-    stratified split** with `random_state=42`.
-7.  Used preprocessing pipelines so that preprocessing was fitted on the
-    training data and then applied to the test data.
+After removing irrelevant and constant columns, 30 input features were used for modelling.
 
-After removing the identifier and constant columns, the feature matrix
-contained 30 input features. The split produced 1,176 training records
-and 294 testing records.
+## 5. Machine Learning Models Implemented
 
-## 5. Machine Learning Algorithms
+1. Logistic Regression
+2. Decision Tree Classifier
+3. K-Nearest Neighbors (KNN)
+4. Gaussian Naive Bayes
+5. Random Forest Classifier
 
-Five classification algorithms were implemented:
+## 6. Model Evaluation
 
-1.  **Logistic Regression** -- a linear classification model used as a
-    baseline.
-2.  **Decision Tree** -- a tree-based model that learns decision rules
-    from the data.
-3.  **K-Nearest Neighbors (KNN)** -- predicts a class using the nearest
-    training examples.
-4.  **Gaussian Naive Bayes** -- a probabilistic classifier based on
-    Bayes' theorem and a Gaussian feature assumption.
-5.  **Random Forest** -- an ensemble of decision trees whose predictions
-    are combined.
+The models were evaluated using six metrics:
 
-## 6. Evaluation Metrics
+- **Accuracy:** Proportion of all predictions that are correct.
+- **AUC:** Measures the model's ability to distinguish between the two classes.
+- **Precision:** Proportion of predicted attrition cases that were actually attrition cases.
+- **Recall:** Proportion of actual attrition cases correctly identified.
+- **F1-Score:** Harmonic mean of precision and recall.
+- **MCC:** Matthews Correlation Coefficient, a balanced measure of classification quality.
 
-Each model was evaluated using the following metrics:
+### 6.1 Model Performance Comparison
 
--   **Accuracy:** proportion of all predictions that are correct.
--   **AUC:** area under the ROC curve; measures the model's ability to
-    distinguish between the classes.
--   **Precision:** proportion of predicted attrition cases that are
-    actually attrition cases.
--   **Recall:** proportion of actual attrition cases correctly
-    identified.
--   **F1-score:** harmonic mean of precision and recall.
--   **MCC:** Matthews correlation coefficient, which considers all four
-    confusion-matrix outcomes.
+| Classification Model | Accuracy | AUC | Precision | Recall | F1-Score | MCC |
+|:---|---:|---:|---:|---:|---:|---:|
+| Logistic Regression | 86.05% | 81.18% | 61.54% | 34.04% | 43.84% | 0.387 |
+| Decision Tree | 76.53% | 61.05% | 31.03% | 38.30% | 34.29% | 0.204 |
+| K-Nearest Neighbors (KNN) | 84.35% | 59.46% | 53.85% | 14.89% | 23.33% | 0.222 |
+| Gaussian Naive Bayes | 64.63% | 70.32% | 26.05% | 65.96% | 37.35% | 0.226 |
+| Random Forest | 85.03% | 80.37% | 63.64% | 14.89% | 24.14% | 0.256 |
 
-Because the target classes are imbalanced, accuracy is not considered on
-its own. Precision, recall, F1-score, AUC, and MCC are also examined.
+### 6.2 Best Model for Each Evaluation Metric
 
-## 7. Model Evaluation Results
+| Evaluation Metric | Best Performing Model | Score |
+|:---|:---|---:|
+| Accuracy | Logistic Regression | 86.05% |
+| AUC | Logistic Regression | 81.18% |
+| Precision | Random Forest | 63.64% |
+| Recall | Gaussian Naive Bayes | 65.96% |
+| F1-Score | Logistic Regression | 43.84% |
+| MCC | Logistic Regression | 0.387 |
 
-The following table reports the results recorded in
-`results/model_evaluation_results.csv`.
+## 7. Model-wise Observations
 
-  -------------------------------------------------------------------------------
-  Model          Accuracy        AUC   Precision     Recall   F1-score        MCC
-  ------------ ---------- ---------- ----------- ---------- ---------- ----------
-  Logistic         86.05%     81.18%      61.54%     34.04%     43.84%      0.387
-  Regression                                                           
+| Model | Observation |
+|:---|:---|
+| Logistic Regression | Achieved the highest accuracy, AUC, F1-score, and MCC among the evaluated models. |
+| Decision Tree | Produced moderate recall, but its accuracy and F1-score were lower than those of Logistic Regression. |
+| KNN | Achieved good accuracy but low recall, indicating that it missed many employees who actually left. |
+| Gaussian Naive Bayes | Achieved the highest recall, but had lower precision and accuracy. |
+| Random Forest | Achieved the highest precision, but its recall was low. |
 
-  Decision         76.53%     61.05%      31.03%     38.30%     34.29%      0.204
-  Tree                                                                 
+## 8. Overall Model Selection and Conclusion
 
-  KNN              84.35%     59.46%      53.85%     14.89%     23.33%      0.222
+Logistic Regression was the strongest overall model in this evaluation because it achieved the highest accuracy (86.05%), AUC (81.18%), F1-score (43.84%), and MCC (0.387).
 
-  Gaussian         64.63%     70.32%      26.05%     65.96%     37.35%      0.226
-  Naive Bayes                                                          
+However, the dataset is imbalanced, with only 16.12% of employees belonging to the attrition class. Therefore, accuracy should not be considered alone. Gaussian Naive Bayes achieved the highest recall (65.96%), which may be useful when identifying as many employees at risk of leaving as possible is the priority.
 
-  Random           85.03%     80.37%      63.64%     14.89%     24.14%      0.256
-  Forest                                                               
-  -------------------------------------------------------------------------------
-
-## 8. Results and Observations
-
--   **Logistic Regression** achieved the highest F1-score (43.84%), AUC
-    (81.18%), accuracy (86.05%), and MCC (0.387) among the evaluated
-    models.
--   **Gaussian Naive Bayes** achieved the highest recall (65.96%),
-    meaning it identified the largest proportion of employees who
-    actually left. Its precision was lower (26.05%), so more of its
-    positive predictions were false positives.
--   **Decision Tree** achieved an F1-score of 34.29% and recall of
-    38.30%.
--   **KNN** achieved an accuracy of 84.35%, but its recall (14.89%) and
-    F1-score (23.33%) were comparatively low.
--   **Random Forest** achieved the highest precision (63.64%) but recall
-    was 14.89%, indicating that it identified a relatively small
-    proportion of actual attrition cases.
-
-### Best Model
-
-Based on the F1-score and AUC among these five evaluated models,
-**Logistic Regression is the best overall model in this experiment**.
-However, the choice depends on the business objective. If identifying as
-many employees at risk of leaving as possible is the priority, Gaussian
-Naive Bayes' higher recall may be useful despite its lower precision.
+The preferred model ultimately depends on the organization's objective and the relative importance of precision and recall.
 
 ## 9. Visualizations
 
-The `results/` directory contains the evaluation visualizations
-generated by the notebook, including:
-
--   Metric comparison charts.
--   Confusion matrices for the five classifiers.
--   ROC curve comparison.
-
-Open the image files in the `results/` directory to review the model
-comparisons.
+The `results/` directory contains the evaluation outputs generated by the notebook, including:
+- Metric comparison charts
+- Confusion matrices for the five models
+- ROC curve comparison
 
 ## 10. Project Structure
 
-The repository is organized as follows (file names may be adjusted to
-match the files actually present in the repository):
-
-``` text
+```text
 Employee_Attrition_Classification/
-│
 ├── dataset/
 │   └── WA_Fn-UseC_-HR-Employee-Attrition.csv
-│
 ├── model/
 │   ├── logistic_regression.pkl
 │   ├── decision_tree.pkl
 │   ├── knn.pkl
 │   ├── gaussian_naive_bayes.pkl
 │   └── random_forest.pkl
-│
 ├── results/
 │   ├── model_evaluation_results.csv
-│   ├── metric comparison charts
-│   ├── confusion matrix charts
-│   └── roc_curve_comparison.png
-│
+│   └── evaluation charts and plots
 ├── Employee_Attrition_Analysis.ipynb
-├── test_data.csv
+├── README.md
 ├── requirements.txt
-└── README.md
+├── test_data.csv
+└── .gitignore
 ```
 
 ## 11. How to Run the Project
 
-1.  Clone the repository:
+1. Clone this repository:
 
-    ``` bash
-    git clone https://github.com/2026ct05173-bits/Employee_Attrition_Classification.git
-    ```
+   ```bash
+   git clone https://github.com/2026ct05173-bits/Employee_Attrition_Classification.git
+   ```
 
-2.  Move into the project directory:
+2. Open the project directory:
 
-    ``` bash
-    cd Employee_Attrition_Classification
-    ```
+   ```bash
+   cd Employee_Attrition_Classification
+   ```
 
-3.  Install the required packages:
+3. Install the required dependencies:
 
-    ``` bash
-    pip install -r requirements.txt
-    ```
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-4.  Launch Jupyter Notebook:
-
-    ``` bash
-    jupyter notebook
-    ```
-
-5.  Open `Employee_Attrition_Analysis.ipynb` and run the notebook cells.
+4. Open `Employee_Attrition_Analysis.ipynb` in Jupyter Notebook or VS Code.
+5. Run the notebook cells in order.
 
 ## 12. Requirements
 
-The project uses the following Python packages (versions recorded for
-this project):
-
-``` text
-pandas==2.3.3
-numpy==1.24.4
-matplotlib==3.10.9
-seaborn==0.13.2
-scikit-learn==1.0.2
-joblib==1.1.0
-```
+| Library | Version |
+|:---|---:|
+| pandas | 2.3.3 |
+| numpy | 1.24.4 |
+| matplotlib | 3.10.9 |
+| seaborn | 0.13.2 |
+| scikit-learn | 1.0.2 |
+| joblib | 1.1.0 |
 
 ## 13. GitHub Repository
 
-**Repository:**
-[Employee_Attrition_Classification](https://github.com/2026ct05173-bits/Employee_Attrition_Classification)
+[Employee Attrition Classification – GitHub Repository](https://github.com/2026ct05173-bits/Employee_Attrition_Classification)
 
-## 14. Conclusion
+---
 
-This project implemented and compared five machine learning
-classification algorithms for employee attrition prediction. Logistic
-Regression provided the strongest overall balance according to F1-score
-and AUC in the recorded test results, while Gaussian Naive Bayes
-achieved the highest recall. The comparison demonstrates why multiple
-evaluation metrics are important when working with an imbalanced
-classification dataset.
-
-------------------------------------------------------------------------
-
-**Note:** Verify that all folders and file names shown in the project
-structure exist in your GitHub repository. Add your name, BITS ID,
-course details, and assignment number to the separate final PDF report
-if required by your assignment instructions.
+**Note:** Ensure that the evaluation values in this README match `results/model_evaluation_results.csv` and that the notebook, saved models, test data, and visualization files are included in the repository as required by the assignment.
